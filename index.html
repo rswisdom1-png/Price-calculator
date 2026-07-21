@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RS WISDOM - Dehydrated Food Pricing Calculator</title>
+
+<style>
+body{
+font-family:Arial,sans-serif;
+background:#f4f7f8;
+margin:0;
+padding:20px;
+}
+
+.container{
+max-width:600px;
+margin:auto;
+background:white;
+padding:20px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+h2{
+text-align:center;
+color:#0b7d4f;
+}
+
+label{
+font-weight:bold;
+display:block;
+margin-top:12px;
+}
+
+input{
+width:100%;
+padding:10px;
+margin-top:5px;
+border:1px solid #ccc;
+border-radius:8px;
+font-size:16px;
+}
+
+button{
+width:100%;
+margin-top:20px;
+padding:12px;
+background:#0b7d4f;
+color:white;
+font-size:18px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+button:hover{
+background:#06633d;
+}
+
+.result{
+margin-top:20px;
+background:#eef8f2;
+padding:15px;
+border-radius:10px;
+}
+
+.result p{
+font-size:17px;
+margin:8px 0;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>RS WISDOM</h2>
+<h3 style="text-align:center;">Dehydrated Food Pricing Calculator</h3>
+
+<label>Product Name</label>
+<input id="product">
+
+<label>Raw Material Cost (₹)</label>
+<input id="raw" type="number">
+
+<label>Electricity Cost (₹)</label>
+<input id="electricity" type="number">
+
+<label>Labour Cost (₹)</label>
+<input id="labour" type="number">
+
+<label>Packaging Cost (₹)</label>
+<input id="packaging" type="number">
+
+<label>Other Expenses (₹)</label>
+<input id="other" type="number">
+
+<label>Final Dehydrated Weight (grams)</label>
+<input id="weight" type="number">
+
+<label>Packet Size (grams)</label>
+<input id="packet" type="number" value="100">
+
+<label>Desired Profit (%)</label>
+<input id="profit" type="number" value="40">
+
+<button onclick="calculate()">Calculate Price</button>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<script>
+
+function calculate(){
+
+let raw=Number(document.getElementById("raw").value)||0;
+let electricity=Number(document.getElementById("electricity").value)||0;
+let labour=Number(document.getElementById("labour").value)||0;
+let packaging=Number(document.getElementById("packaging").value)||0;
+let other=Number(document.getElementById("other").value)||0;
+
+let weight=Number(document.getElementById("weight").value)||1;
+let packet=Number(document.getElementById("packet").value)||100;
+
+let profit=Number(document.getElementById("profit").value)||40;
+
+let totalCost=raw+electricity+labour+packaging+other;
+
+let costPerGram=totalCost/weight;
+
+let packetCost=costPerGram*packet;
+
+let sellingPrice=packetCost*(1+profit/100);
+
+let mrp=Math.ceil(sellingPrice*1.20);
+
+let packetProfit=sellingPrice-packetCost;
+
+document.getElementById("result").innerHTML=`
+
+<p><b>Total Manufacturing Cost :</b> ₹ ${totalCost.toFixed(2)}</p>
+
+<p><b>Cost per Gram :</b> ₹ ${costPerGram.toFixed(2)}</p>
+
+<p><b>Cost per ${packet}g Packet :</b> ₹ ${packetCost.toFixed(2)}</p>
+
+<p style="color:green;"><b>Suggested Selling Price :</b> ₹ ${sellingPrice.toFixed(2)}</p>
+
+<p style="color:blue;"><b>Suggested MRP :</b> ₹ ${mrp}</p>
+
+<p style="color:red;"><b>Profit per Packet :</b> ₹ ${packetProfit.toFixed(2)}</p>
+
+`;
+
+}
+
+</script>
+
+</body>
+</html>
